@@ -131,7 +131,8 @@
 
 | File | What it is |
 |---|---|
-| [`credit_risk_model.ipynb`](credit_risk_model.ipynb) | Cleaning, EDA, models and validation, with saved outputs |
+| [`credit_risk_model.ipynb`](credit_risk_model.ipynb) | Part A: 23-step EDA with hypothesis tests, KPIs and dashboard charts. Part B: models and validation. Outputs are saved |
+| [`data/credit_risk_dataset_cleaned.csv`](data/credit_risk_dataset_cleaned.csv) | Cleaned data with derived columns, for analysis and dashboards. The model does not use it |
 | [`app.py`](app.py) | Streamlit app: applicant form → PD → SHAP chart → explanation → downloadable memo, plus portfolio Q&A |
 | [`credit_risk/`](credit_risk) | Shared code used by the notebook, the app and the tests |
 | [`prompts/`](prompts) | Versioned LLM prompt templates |
