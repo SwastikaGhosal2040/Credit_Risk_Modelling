@@ -2,6 +2,8 @@
 
 **Module:** Generative AI (Python, scikit-learn, SHAP, an LLM API, Streamlit)  **Dataset:** [Credit Risk Dataset (Kaggle, laotse)](https://www.kaggle.com/datasets/laotse/credit-risk-dataset)  **Column profile:** [DATA_PROFILE.md](DATA_PROFILE.md)
 
+**Live app:** [credit-risk-modelling-swastika.streamlit.app](https://credit-risk-modelling-swastika.streamlit.app)
+
 ---
 
 ## 1. Project description
@@ -140,6 +142,10 @@
 | [`reports/metrics.json`](reports/metrics.json) | Metrics written by the notebook |
 
 ![Demo of the app](assets/demo.gif)
+
+### Try it online
+
+[Open the live app](https://credit-risk-modelling-swastika.streamlit.app). It runs on Streamlit Community Cloud with the built-in templates, no LLM. If it is asleep after a quiet spell, wake it and allow a minute to start.
 
 ### Run it
 
