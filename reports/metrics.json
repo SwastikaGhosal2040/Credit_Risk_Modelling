@@ -1,0 +1,111 @@
+{
+  "benchmark": [
+    {
+      "model": "Logistic regression",
+      "grade and rate": "yes",
+      "roc_auc": 0.8691,
+      "pr_auc": 0.6933,
+      "ks": 0.5873,
+      "cv_auc": 0.8689,
+      "cv_std": 0.0056
+    },
+    {
+      "model": "Gradient boosting",
+      "grade and rate": "yes",
+      "roc_auc": 0.9487,
+      "pr_auc": 0.9072,
+      "ks": 0.7638,
+      "cv_auc": 0.9436,
+      "cv_std": 0.002
+    },
+    {
+      "model": "Logistic regression",
+      "grade and rate": "no",
+      "roc_auc": 0.8179,
+      "pr_auc": 0.6289,
+      "ks": 0.489,
+      "cv_auc": 0.8169,
+      "cv_std": 0.005
+    },
+    {
+      "model": "Gradient boosting",
+      "grade and rate": "no",
+      "roc_auc": 0.908,
+      "pr_auc": 0.8227,
+      "ks": 0.6366,
+      "cv_auc": 0.8951,
+      "cv_std": 0.0039
+    }
+  ],
+  "deployed": {
+    "roc_auc": 0.899,
+    "pr_auc": 0.8098,
+    "ks": 0.6211,
+    "cv_auc": 0.8921,
+    "cv_std": 0.0046,
+    "train_auc": 0.9139,
+    "brier": 0.0845,
+    "threshold": 0.17,
+    "recall": 0.8181,
+    "precision": 0.5273,
+    "cost_per_loan": 0.3595,
+    "cost_at_0.5": 0.5143,
+    "psi": 0.0031,
+    "max_calibration_gap": 0.0267,
+    "equal_opportunity_gap": 0.0569
+  },
+  "decisions": [
+    {
+      "decision": "APPROVE",
+      "loans": 4164,
+      "default_rate": 0.0615
+    },
+    {
+      "decision": "REVIEW",
+      "loans": 1490,
+      "default_rate": 0.2671
+    },
+    {
+      "decision": "DECLINE",
+      "loans": 828,
+      "default_rate": 0.9227
+    }
+  ],
+  "fairness": [
+    {
+      "age_band": "20-25",
+      "loans": 3025,
+      "approval_rate": 0.6238,
+      "default_rate": 0.2271,
+      "approval_rate_good_loans": 0.7592
+    },
+    {
+      "age_band": "26-35",
+      "loans": 2726,
+      "approval_rate": 0.6511,
+      "default_rate": 0.2179,
+      "approval_rate_good_loans": 0.7786
+    },
+    {
+      "age_band": "36-45",
+      "loans": 596,
+      "approval_rate": 0.6795,
+      "default_rate": 0.1946,
+      "approval_rate_good_loans": 0.7938
+    },
+    {
+      "age_band": "46-55",
+      "loans": 102,
+      "approval_rate": 0.7451,
+      "default_rate": 0.1471,
+      "approval_rate_good_loans": 0.8161
+    },
+    {
+      "age_band": "56+",
+      "loans": 33,
+      "approval_rate": 0.6364,
+      "default_rate": 0.1818,
+      "approval_rate_good_loans": 0.7778
+    }
+  ]
+}
