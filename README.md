@@ -129,4 +129,74 @@
 
 ## 8. Deliverables
 
-`credit_risk_model.ipynb` (cleaning → EDA → models → tests), `app.py` (Streamlit: applicant form → PD → SHAP chart → LLM explanation → downloadable memo), `prompts/` (versioned templates), `tests/` (faithfulness and number checks), and a README with metrics, a demo GIF, limitations and fairness notes.
+| File | What it is |
+|---|---|
+| [`credit_risk_model.ipynb`](credit_risk_model.ipynb) | Cleaning, EDA, models and validation, with saved outputs |
+| [`app.py`](app.py) | Streamlit app: applicant form → PD → SHAP chart → explanation → downloadable memo, plus portfolio Q&A |
+| [`credit_risk/`](credit_risk) | Shared code used by the notebook, the app and the tests |
+| [`prompts/`](prompts) | Versioned LLM prompt templates |
+| [`tests/`](tests) | Faithfulness, number, protected-attribute, model and 20-question Q&A checks |
+| [`reports/metrics.json`](reports/metrics.json) | Metrics written by the notebook |
+
+![Demo of the app](assets/demo.gif)
+
+### Run it
+
+Tested with Python 3.12.
+
+```
+pip install -r requirements.txt
+streamlit run app.py
+python -m pytest
+```
+
+The app trains the model when it first starts, which takes a few seconds.
+
+**Optional LLM.** Without one, explanations come from built-in templates and portfolio questions from a keyword parser. To use an LLM, set `LLM_BASE_URL`, `LLM_API_KEY` and `LLM_MODEL` for any service with a chat-completions API. Replies that fail the checks twice are replaced by the template.
+
+---
+
+## 9. Results
+
+Measured on the 20% test set (6,482 loans). Section 5 lists the original targets; this table is what the notebook produces.
+
+| Model | Grade & rate | ROC-AUC | PR-AUC | KS | 5-fold AUC |
+|---|---|---|---|---|---|
+| Logistic regression | yes | 0.869 | 0.693 | 0.59 | 0.869 ± 0.006 |
+| Gradient boosting | yes | 0.949 | 0.907 | 0.76 | 0.944 ± 0.002 |
+| Logistic regression | no | 0.818 | 0.629 | 0.49 | 0.817 ± 0.005 |
+| Gradient boosting | no | 0.908 | 0.823 | 0.64 | 0.895 ± 0.004 |
+| **Deployed model** | no (and no age) | **0.899** | **0.810** | **0.62** | 0.892 ± 0.005 |
+
+The deployed model leaves out grade and rate because it replaces manual grading, and age because it is a protected attribute. It uses small trees to limit overfitting. A higher loan-to-income ratio can never lower the PD; this constraint costs about 0.002 AUC.
+
+| Check | Result | Condition |
+|---|---|---|
+| 5-fold AUC standard deviation | 0.005 | < 0.01 |
+| Train minus test AUC | 0.015 | < 0.03 |
+| Largest calibration gap in any decile | 0.027 | < 0.05 |
+| PSI, train to test | 0.003 | < 0.1 |
+| Brier score | 0.085 | reported |
+
+**Threshold.** With a missed default costing 5 times a rejected good loan, the best PD cut-off is 0.17. It catches 82% of defaults at 53% precision, and costs 30% less per loan than a 0.50 cut-off.
+
+| Decision | Rule | Share of loans | Default rate |
+|---|---|---|---|
+| Approve | PD < 0.17 and loan-to-income ≤ 30% | 64% | 6% |
+| Review | Everything else | 23% | 27% |
+| Decline | PD ≥ 0.50 | 13% | 92% |
+
+---
+
+## 10. Fairness
+
+Age is not a model input and cannot be given as a reason. Among applicants who repaid, approval rates by age still range from 76% (20–25) to 82% (46–55), a gap of 5.7 points. The 46–55 and 56+ groups have only 102 and 33 test loans, so their figures are uncertain. Credit history length stays in the model and is strongly correlated with age (0.81), so it can act as a proxy.
+
+## 11. Limitations
+
+- The LLM path is tested with simulated replies only. `tests/test_live_llm.py` runs against a real service once one is configured, and should pass before any real use.
+- The text checks use word patterns. They catch known wording, not every possible paraphrase.
+- The 5:1 cost ratio is an assumption. Replace it with the lender's real losses.
+- The data has no dates, so performance over time is untested. PSI compares two random splits, not two periods.
+- With an LLM configured, applicant facts such as income are sent to that service, and prompts and replies are logged in `logs/` (not committed).
+- This is a learning project, not a system approved for real lending.
