@@ -20,6 +20,13 @@
 3. Which applicants should be approved, reviewed or declined (threshold and cost)?
 4. How can an LLM explain decisions faithfully and safely?
 
+### Answers to the key questions
+
+1. **What drives default?** The lender's grade has the strongest link: default rises from 10% for grade A to 98% for grade G. Among borrower features it is affordability: 22% default when the loan is 20–30% of income, 69% at 30–40%. Low income, renting and a previous default also raise risk; age barely matters. *Evidence: [section 6](#6-observations-from-this-data), [notebook](credit_risk_model.ipynb) Part A and Part B section 5.*
+2. **How accurate is the PD model?** Gradient boosting reaches a test ROC-AUC of **0.949 with** the lender's grade and rate and **0.908 without** them. The deployed model also leaves out age and scores **0.899**. *Evidence: [section 9](#9-results), notebook Part B sections 3–4.*
+3. **Who should be approved, reviewed or declined?** Approve when PD is below 17% and the loan is at most 30% of income. Decline when PD is 50% or more. Review everyone else. The 17% cut-off assumes a missed default costs 5 times a rejected good loan. Approved loans default at 6%, reviewed at 27% and declined at 92%. *Evidence: [section 9](#9-results), notebook Part B section 4.*
+4. **How can an LLM explain decisions faithfully and safely?** The model and fixed rules decide; the LLM only explains. Replies are checked for reasons the model did not use, wrong numbers and protected attributes, and a template replaces any reply that fails twice. So far this is tested with simulated replies only, not a live LLM. *Evidence: [section 5C](#c-generative-ai-layer-and-its-tests), [`guardrails.py`](credit_risk/guardrails.py), [`tests/`](tests), [section 11](#11-limitations).*
+
 ## 2. Dataset
 
 `credit_risk_dataset.csv`: 32,581 loans × 12 columns.
